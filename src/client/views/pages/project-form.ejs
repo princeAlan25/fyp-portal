@@ -1,0 +1,26 @@
+<%- include('../partials/head', { title }) %>
+<%- include('../partials/header') %>
+<main class="form-page wrap">
+  <div class="breadcrumb"><a href="/dashboard">My workspace</a><span>/</span><span><%= project ? 'Edit proposal' : 'New proposal' %></span></div>
+  <section class="form-page-heading"><p class="eyebrow">PROJECT PROPOSAL</p><h1><%= project ? 'Refine the direction.' : 'Start with the problem.' %></h1><p>Write clearly about the challenge, the solution you intend to build and the value of the work.</p></section>
+  <form class="proposal-form" action="<%= project ? `/projects/${project.projectCode}/edit` : '/projects' %>" method="post" enctype="multipart/form-data">
+    <div class="proposal-main">
+      <div class="form-section"><div class="form-section-head"><span>01</span><div><h2>Project overview</h2><p>Give your project a name that communicates its purpose.</p></div></div>
+        <label class="field"><span>Project name</span><input name="projectName" maxlength="180" value="<%= project ? project.projectName : '' %>" placeholder="Enter a clear, specific project title" required></label>
+        <label class="field"><span>Problem statement</span><textarea name="projectProblems" rows="5" placeholder="What real problem or unmet need are you addressing?" required><%= project ? project.projectProblems : '' %></textarea></label>
+        <label class="field"><span>Proposed solution</span><textarea name="projectSolutions" rows="5" placeholder="Explain what you plan to build and how it addresses the problem." required><%= project ? project.projectSolutions : '' %></textarea></label>
+        <label class="field"><span>Project abstract</span><textarea name="projectAbstract" rows="6" placeholder="Summarise the background, problem, approach and expected outcome." required><%= project ? project.projectAbstract : '' %></textarea><small class="field-help">Write a short overview that someone can understand without reading the full proposal.</small></label>
+      </div>
+      <div class="form-section"><div class="form-section-head"><span>02</span><div><h2>Supporting files</h2><p>Attach a dissertation or source-code archive when available.</p></div></div>
+        <div class="upload-grid">
+          <label class="upload-field"><span class="upload-symbol">↥</span><strong>Dissertation</strong><small>PDF file · maximum 15 MB</small><input type="file" name="dissertation" accept=".pdf,application/pdf"><% if (project && project.projectDissertation) { %><em>Current file is attached. Upload another PDF to replace it.</em><% } %></label>
+          <label class="upload-field"><span class="upload-symbol">⌘</span><strong>Source code</strong><small>ZIP archive · maximum 15 MB</small><input type="file" name="sourceCodes" accept=".zip,application/zip"><% if (project && project.projectSourceCodes) { %><em>Current archive is attached. Upload another ZIP to replace it.</em><% } %></label>
+        </div>
+      </div>
+    </div>
+    <aside class="proposal-aside"><div class="aside-note"><span class="panel-kicker">YOUR STUDY OPTION</span><h3><%= student.option ? student.option.optionName : student.optionCode %></h3><p><%= student.studentRegNumber %></p><div class="aside-rule"></div><span class="panel-kicker">BEFORE YOU SUBMIT</span><ul><li>Make the problem specific and understandable.</li><li>Explain how your solution responds to it.</li><li>Check the abstract for clarity.</li><li>Attach files where they are available.</li></ul></div>
+      <div class="form-actions"><button class="button button--wide" type="submit"><%= project ? 'Save changes' : 'Save as draft' %> <span>→</span></button><a class="button button--quiet button--wide" href="<%= project ? `/projects/${project.projectCode}` : '/dashboard' %>">Cancel</a></div>
+    </aside>
+  </form>
+</main>
+<%- include('../partials/footer') %>

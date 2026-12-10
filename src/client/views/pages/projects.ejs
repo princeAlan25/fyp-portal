@@ -1,0 +1,14 @@
+<%- include('../partials/head', { title }) %>
+<%- include('../partials/header') %>
+<main class="dashboard wrap">
+  <%- include('../partials/flash') %>
+  <section class="page-heading page-heading--compact"><div><p class="eyebrow">PROJECT LIBRARY</p><h1>Work worth<br><em>learning from.</em></h1><p class="page-subtitle">Search approved final year projects by title, problem, solution or abstract.</p></div><% if (currentUser.role === roles.STUDENT) { %><a class="button" href="/projects/new">＋ New proposal</a><% } %></section>
+  <form class="search-bar" action="/projects" method="get"><span class="search-icon">⌕</span><input type="search" name="q" value="<%= query %>" placeholder="Search projects, problems or solutions..."><button type="submit">Search <span>→</span></button></form>
+  <div class="library-meta"><span><strong><%= projects.length %></strong> projects found</span><span>APPROVED PROJECTS</span></div>
+  <% if (projects.length) { %>
+    <div class="library-grid"><% projects.forEach((project, index) => { %>
+      <article class="library-card"><div class="library-card-top"><span class="project-code"><%= project.projectCode %></span><span class="library-index"><%= String(index + 1).padStart(2, '0') %></span></div><h2><a href="/projects/<%= project.projectCode %>"><%= project.projectName %></a></h2><p><%= project.projectAbstract.length > 190 ? `${project.projectAbstract.slice(0, 190)}…` : project.projectAbstract %></p><div class="library-card-bottom"><span><%= project.option ? project.option.optionName : project.optionCode %></span><a href="/projects/<%= project.projectCode %>">View project ↗</a></div></article>
+    <% }) %></div>
+  <% } else { %><div class="empty-state"><h3>No matching approved projects.</h3><p>Try a different word, or check back as more projects are approved and added to the library.</p><% if (query) { %><a class="subtle-link" href="/projects">Clear search →</a><% } %></div><% } %>
+</main>
+<%- include('../partials/footer') %>

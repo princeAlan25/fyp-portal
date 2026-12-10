@@ -1,0 +1,16 @@
+<%- include('../partials/head', { title }) %>
+<%- include('../partials/header') %>
+<main class="auth-page wrap">
+  <section class="auth-aside"><p class="eyebrow">WELCOME BACK</p><h1>Your project<br><em>continues here.</em></h1><p>Sign in to pick up your work, check a review, or continue a conversation with your supervisor.</p><div class="auth-note"><span>✳</span><div><strong>One portal. Shared progress.</strong><small>Student · Supervisor · Program</small></div></div></section>
+  <section class="auth-panel"><div class="auth-panel-head"><span class="panel-kicker">ACCOUNT ACCESS</span><h2>Sign in</h2><p>Use your student registration number or account email.</p></div>
+    <%- include('../partials/flash') %>
+    <form class="form-stack" action="/login" method="post">
+      <label class="field"><span>Registration number or email</span><input name="identity" type="text" autocomplete="username" placeholder="e.g. 23RP00001 or name@example.com" required></label>
+      <label class="field"><span>Password</span><input name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required></label>
+      <button class="button button--wide" type="submit">Sign in <span>→</span></button>
+    </form>
+    <p class="form-foot">New student? <a href="/register">Create an account</a></p>
+    <p class="security-note">Program and supervisor accounts are created by the program team.</p>
+  </section>
+</main>
+<%- include('../partials/footer') %>

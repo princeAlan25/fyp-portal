@@ -1,0 +1,19 @@
+<%- include('../partials/head', { title }) %>
+<%- include('../partials/header') %>
+<main class="auth-page auth-page--register wrap">
+  <section class="auth-aside"><p class="eyebrow">STUDENT REGISTRATION</p><h1>Give your idea<br><em>a starting point.</em></h1><p>Create your account with your college registration details. You can then explore approved projects and submit your own proposal.</p><div class="auth-note"><span>01</span><div><strong>Your academic identity</strong><small>Use the details provided by your institution.</small></div></div></section>
+  <section class="auth-panel auth-panel--wide"><div class="auth-panel-head"><span class="panel-kicker">NEW STUDENT ACCOUNT</span><h2>Create account</h2><p>All fields are required.</p></div>
+    <%- include('../partials/flash') %>
+    <form class="form-stack" action="/register" method="post">
+      <div class="field-row"><label class="field"><span>First name</span><input name="studentFirstName" autocomplete="given-name" required></label><label class="field"><span>Last name</span><input name="studentLastName" autocomplete="family-name" required></label></div>
+      <div class="field-row"><label class="field"><span>Registration number</span><input name="studentRegNumber" placeholder="e.g. 23RP00001" required></label><label class="field"><span>Gender</span><select name="studentGender" required><option value="">Choose one</option><option>Male</option><option>Female</option><option>Other</option><option>Prefer not to say</option></select></label></div>
+      <label class="field"><span>Study option</span><select name="optionCode" required><option value="">Choose your option</option><% options.forEach(option => { %><option value="<%= option.optionCode %>"><%= option.optionName %></option><% }) %></select></label>
+      <label class="field"><span>Email address</span><input name="studentEmail" type="email" autocomplete="email" required></label>
+      <label class="field"><span>Phone number</span><input name="studentPhoneNumber" type="tel" autocomplete="tel" required></label>
+      <label class="field"><span>Password</span><input name="password" type="password" autocomplete="new-password" minlength="8" required><small class="field-help">Use at least 8 characters.</small></label>
+      <button class="button button--wide" type="submit">Create account <span>→</span></button>
+    </form>
+    <p class="form-foot">Already registered? <a href="/login">Sign in</a></p>
+  </section>
+</main>
+<%- include('../partials/footer') %>

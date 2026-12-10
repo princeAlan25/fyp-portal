@@ -1,0 +1,42 @@
+<%- include('../partials/head', { title }) %>
+<%- include('../partials/header') %>
+<main class="detail-page wrap">
+  <%- include('../partials/flash') %>
+  <div class="breadcrumb"><a href="<%= currentUser.role === roles.PROGRAM ? '/program' : currentUser.role === roles.SUPERVISOR ? '/supervisor' : '/dashboard' %>">Workspace</a><span>/</span><span><%= project.projectCode %></span></div>
+  <section class="detail-heading"><div class="detail-heading-main"><p class="eyebrow"><%= project.projectCode %> · <%= project.option ? project.option.optionName : project.optionCode %></p><h1><%= project.projectName %></h1><p class="detail-owner">Submitted by <strong><%= project.student ? `${project.student.studentFirstName} ${project.student.studentLastName}` : project.studentRegNumber %></strong> · <%= project.studentRegNumber %></p></div><span class="status status--large status--<%= project.status.toLowerCase().replace('_','-') %>"><%= statusLabel(project.status) %></span></section>
+  <div class="detail-layout">
+    <div class="detail-content">
+      <% if (project.reviewNotes) { %><div class="review-note"><span class="panel-kicker">PROGRAM FEEDBACK</span><p><%= project.reviewNotes %></p></div><% } %>
+      <section class="detail-section"><span class="section-number">01 / THE CHALLENGE</span><h2>Problem statement</h2><p class="long-copy"><%= project.projectProblems %></p></section>
+      <section class="detail-section"><span class="section-number">02 / THE RESPONSE</span><h2>Proposed solution</h2><p class="long-copy"><%= project.projectSolutions %></p></section>
+      <section class="detail-section"><span class="section-number">03 / THE OVERVIEW</span><h2>Project abstract</h2><p class="long-copy"><%= project.projectAbstract %></p></section>
+      <section class="detail-section"><span class="section-number">04 / PROJECT FILES</span><h2>Supporting documents</h2><div class="file-list">
+        <% if (project.projectDissertation) { %><a class="file-item" href="/files/<%= project.projectCode %>/dissertation"><span class="file-type">PDF</span><span><strong>Project dissertation</strong><small>Download the attached document</small></span><b>↓</b></a><% } %>
+        <% if (project.projectSourceCodes) { %><a class="file-item" href="/files/<%= project.projectCode %>/source-codes"><span class="file-type file-type--zip">ZIP</span><span><strong>Source code archive</strong><small>Download the attached source files</small></span><b>↓</b></a><% } %>
+        <% if (!project.projectDissertation && !project.projectSourceCodes) { %><p class="muted">No supporting files have been attached yet.</p><% } %>
+      </div></section>
+      <% if (canMessage) { %>
+        <section class="discussion-section" id="discussion"><div class="section-heading"><div><p class="eyebrow">PROJECT DISCUSSION</p><h2>Keep the conversation moving.</h2></div><span class="section-note"><%= messages.length %> MESSAGES</span></div>
+          <div class="message-thread"><% if (messages.length) { messages.forEach(message => { %><article class="message <%= message.senderId === currentUser.identifier ? 'message--mine' : '' %>"><div class="message-head"><strong><%= message.senderName %></strong><span><%= message.senderRole %> · <%= new Date(message.createdAt).toLocaleString() %></span></div><p><%= message.body %></p></article><% }) } else { %><p class="muted">No messages yet. Start the project conversation below.</p><% } %></div>
+          <form class="message-form" action="/projects/<%= project.projectCode %>/messages" method="post"><textarea name="body" rows="3" maxlength="4000" placeholder="Write a message about the project..." required></textarea><button class="button" type="submit">Send message <span>→</span></button></form>
+        </section>
+      <% } %>
+    </div>
+    <aside class="detail-sidebar">
+      <div class="sidebar-card"><span class="panel-kicker">PROJECT RECORD</span><div class="sidebar-fact"><small>Project code</small><strong><%= project.projectCode %></strong></div><div class="sidebar-fact"><small>Study option</small><strong><%= project.option ? project.option.optionName : project.optionCode %></strong></div><div class="sidebar-fact"><small>Submitted</small><strong><%= project.submittedAt ? new Date(project.submittedAt).toLocaleDateString() : 'Not submitted' %></strong></div><div class="sidebar-fact"><small>Last updated</small><strong><%= new Date(project.updatedAt).toLocaleDateString() %></strong></div><div class="sidebar-rule"></div><span class="panel-kicker">SUPERVISION</span>
+        <% if (project.supervisors.length) { project.supervisors.forEach(supervisor => { %><div class="supervisor-mini"><span class="person-mark"><%= supervisor.supervisorFirstName.charAt(0) %><%= supervisor.supervisorLastName.charAt(0) %></span><div><strong><%= supervisor.supervisorFirstName %> <%= supervisor.supervisorLastName %></strong><small><%= supervisor.supervisorEmail %></small></div></div><% }) } else { %><p class="muted small-copy">A supervisor has not been assigned yet.</p><% } %>
+      </div>
+      <% if (canEdit) { %><div class="sidebar-card sidebar-actions"><span class="panel-kicker">STUDENT ACTIONS</span><a class="button button--wide" href="/projects/<%= project.projectCode %>/edit">Edit proposal <span>↗</span></a>
+        <% if (![ 'APPROVED', 'COMPLETED' ].includes(project.status)) { %><form action="/projects/<%= project.projectCode %>/submit" method="post"><button class="button button--quiet button--wide" type="submit">Submit for review <span>→</span></button></form><% } %>
+        <form action="/projects/<%= project.projectCode %>/delete" method="post" data-confirm="Delete this proposal permanently?"><button class="danger-link" type="submit">Delete proposal</button></form>
+      </div><% } %>
+      <% if (currentUser.role === roles.PROGRAM) { %>
+        <div class="sidebar-card"><span class="panel-kicker">PROGRAM REVIEW</span>
+          <form class="form-stack compact-stack" action="/program/projects/<%= project.projectCode %>/assign" method="post"><label class="field"><span>Assign supervisor</span><select name="supervisorEmail" required><option value="">Choose a supervisor</option><% supervisors.forEach(s => { %><option value="<%= s.supervisorEmail %>" <%= s.projectCode === project.projectCode ? 'selected' : '' %>><%= s.supervisorFirstName %> <%= s.supervisorLastName %> · <%= s.projectCode && s.projectCode !== project.projectCode ? 'Currently assigned' : 'Available' %></option><% }) %></select></label><button class="button button--wide" type="submit">Save assignment</button></form>
+          <form class="form-stack compact-stack review-form" action="/program/projects/<%= project.projectCode %>/status" method="post"><label class="field"><span>Review decision</span><select name="status" required><option value="UNDER_REVIEW">Under review</option><option value="APPROVED">Approve</option><option value="REJECTED">Request revision</option><option value="COMPLETED">Mark completed</option></select></label><label class="field"><span>Feedback / notes</span><textarea name="reviewNotes" rows="3" placeholder="Feedback for the student..."><%= project.reviewNotes || '' %></textarea></label><button class="button button--quiet button--wide" type="submit">Update review</button></form>
+        </div>
+      <% } %>
+    </aside>
+  </div>
+</main>
+<%- include('../partials/footer') %>

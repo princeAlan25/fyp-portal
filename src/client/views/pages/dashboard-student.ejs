@@ -1,0 +1,26 @@
+<%- include('../partials/head', { title }) %>
+<%- include('../partials/header') %>
+<main class="dashboard wrap">
+  <%- include('../partials/flash') %>
+  <section class="page-heading"><div><p class="eyebrow">STUDENT WORKSPACE</p><h1>Good work starts<br><em>with a clear idea.</em></h1><p class="page-subtitle">Keep track of your proposals and discover work from across the college.</p></div><a class="button" href="/projects/new">＋ New proposal</a></section>
+  <section class="metric-grid metric-grid--student">
+    <article class="metric-card metric-card--primary"><span>YOUR PROPOSALS</span><strong><%= projects.length %></strong><small>Projects in your workspace</small></article>
+    <article class="metric-card"><span>APPROVED / COMPLETED</span><strong><%= approvedCount %></strong><small>Projects cleared by the program</small></article>
+    <article class="metric-card"><span>PROJECT LIBRARY</span><strong>↗</strong><small><a href="/projects">Explore approved projects</a></small></article>
+  </section>
+  <section class="content-section"><div class="section-heading"><div><p class="eyebrow">YOUR WORK</p><h2>Project proposals</h2></div><a class="subtle-link" href="/projects">Explore project library <span>→</span></a></div>
+    <% if (projects.length) { %>
+      <div class="project-list">
+        <% projects.forEach(project => { %>
+          <a class="project-row" href="/projects/<%= project.projectCode %>">
+            <div class="project-row-main"><span class="project-code"><%= project.projectCode %></span><h3><%= project.projectName %></h3><p><%= project.option ? project.option.optionName : project.optionCode %> · Updated <%= new Date(project.updatedAt).toLocaleDateString() %></p></div>
+            <div class="project-row-side"><span class="status status--<%= project.status.toLowerCase().replace('_','-') %>"><%= statusLabel(project.status) %></span><span class="row-arrow">↗</span></div>
+          </a>
+        <% }) %>
+      </div>
+    <% } else { %>
+      <div class="empty-state"><span class="empty-mark">＋</span><h3>Your first proposal starts here.</h3><p>Create a draft, explain the problem you want to solve, and attach supporting documents when you are ready.</p><a class="button button--small" href="/projects/new">Create a proposal</a></div>
+    <% } %>
+  </section>
+</main>
+<%- include('../partials/footer') %>

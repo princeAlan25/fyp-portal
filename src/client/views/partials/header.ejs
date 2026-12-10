@@ -1,0 +1,33 @@
+<header class="site-header">
+  <div class="nav-shell">
+    <a class="brand" href="/" aria-label="RP Musanze FYP Portal home">
+      <span class="brand-mark">F</span>
+      <span class="brand-copy"><strong>RP Musanze</strong><small>FINAL YEAR PROJECT PORTAL</small></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-navigation" data-nav-toggle>
+      <span></span><span></span><span></span><span class="sr-only">Toggle navigation</span>
+    </button>
+    <nav class="main-nav" id="main-navigation" data-navigation>
+      <% if (currentUser) { %>
+        <% if (currentUser.role === roles.STUDENT) { %>
+          <a href="/dashboard" class="nav-link">My workspace</a>
+          <a href="/projects" class="nav-link">Project library</a>
+          <a href="/projects/new" class="nav-link nav-link--accent">New proposal <span>＋</span></a>
+        <% } else if (currentUser.role === roles.PROGRAM) { %>
+          <a href="/program" class="nav-link">Program workspace</a>
+          <a href="/projects" class="nav-link">All projects</a>
+        <% } else { %>
+          <a href="/supervisor" class="nav-link">Supervisor workspace</a>
+        <% } %>
+        <div class="account-menu">
+          <span class="account-avatar"><%= currentUser.displayName.split(' ').map(part => part[0]).slice(0,2).join('').toUpperCase() %></span>
+          <span class="account-name"><strong><%= currentUser.displayName %></strong><small><%= currentUser.role %></small></span>
+          <form action="/logout" method="post"><button class="text-button" type="submit">Sign out</button></form>
+        </div>
+      <% } else { %>
+        <a href="/login" class="nav-link">Sign in</a>
+        <a href="/register" class="button button--small">Student registration</a>
+      <% } %>
+    </nav>
+  </div>
+</header>

@@ -1,0 +1,12 @@
+<%- include('../partials/head', { title }) %>
+<%- include('../partials/header') %>
+<main class="dashboard wrap">
+  <%- include('../partials/flash') %>
+  <section class="page-heading"><div><p class="eyebrow">SUPERVISOR WORKSPACE</p><h1>Good guidance<br><em>moves work forward.</em></h1><p class="page-subtitle">Open the assigned project to review its proposal and continue the discussion with your student.</p></div></section>
+  <section class="content-section"><div class="section-heading"><div><p class="eyebrow">YOUR ASSIGNMENT</p><h2>Assigned project</h2></div></div>
+    <% if (projects.length) { projects.forEach(project => { %>
+      <a class="project-row" href="/projects/<%= project.projectCode %>"><div class="project-row-main"><span class="project-code"><%= project.projectCode %></span><h3><%= project.projectName %></h3><p>Student: <%= project.student ? `${project.student.studentFirstName} ${project.student.studentLastName}` : 'Student' %> · <%= project.studentRegNumber %></p></div><div class="project-row-side"><span class="status status--<%= project.status.toLowerCase().replace('_','-') %>"><%= statusLabel(project.status) %></span><span class="row-arrow">↗</span></div></a>
+    <% }) } else { %><div class="empty-state"><span class="empty-mark">—</span><h3>No project has been assigned yet.</h3><p>When the program team assigns a student project to you, it will appear here.</p></div><% } %>
+  </section>
+</main>
+<%- include('../partials/footer') %>

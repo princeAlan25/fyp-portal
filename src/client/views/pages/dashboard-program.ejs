@@ -1,0 +1,40 @@
+<%- include('../partials/head', { title }) %>
+<%- include('../partials/header') %>
+<main class="dashboard wrap">
+  <%- include('../partials/flash') %>
+  <section class="page-heading"><div><p class="eyebrow">PROGRAM WORKSPACE</p><h1>Guide the work.<br><em>Keep ideas moving.</em></h1><p class="page-subtitle">Review student proposals, assign supervisors and keep project progress visible.</p></div><a class="button" href="#add-supervisor">＋ Add supervisor</a></section>
+  <section class="metric-grid">
+    <article class="metric-card metric-card--primary"><span>ALL PROJECTS</span><strong><%= counts.total %></strong><small>Across registered students</small></article>
+    <article class="metric-card"><span>AWAITING REVIEW</span><strong><%= counts.submitted %></strong><small>Submitted or under review</small></article>
+    <article class="metric-card"><span>SUPERVISION</span><strong><%= counts.assigned %></strong><small>Supervisor assigned</small></article>
+    <article class="metric-card"><span>APPROVED / COMPLETED</span><strong><%= counts.approved %></strong><small>Cleared proposals</small></article>
+  </section>
+  <section class="content-section"><div class="section-heading"><div><p class="eyebrow">PROJECT PIPELINE</p><h2>All project proposals</h2></div><span class="section-note"><%= projects.length %> RECORDS</span></div>
+    <% if (projects.length) { %>
+      <div class="table-wrap"><table class="data-table"><thead><tr><th>Project</th><th>Student</th><th>Status</th><th>Supervisor</th><th>Manage</th></tr></thead><tbody>
+        <% projects.forEach(project => { %><tr>
+          <td><a class="table-title" href="/projects/<%= project.projectCode %>"><%= project.projectName %></a><small><%= project.projectCode %></small></td>
+          <td><%= project.student ? `${project.student.studentFirstName} ${project.student.studentLastName}` : project.studentRegNumber %><small><%= project.studentRegNumber %></small></td>
+          <td><span class="status status--<%= project.status.toLowerCase().replace('_','-') %>"><%= statusLabel(project.status) %></span></td>
+          <td><%= project.supervisors.length ? project.supervisors.map(s => `${s.supervisorFirstName} ${s.supervisorLastName}`).join(', ') : 'Not assigned' %></td>
+          <td><a class="table-action" href="/projects/<%= project.projectCode %>">Open →</a></td>
+        </tr><% }) %>
+      </tbody></table></div>
+    <% } else { %><div class="empty-state"><h3>No proposals have been submitted yet.</h3><p>New student submissions will appear here.</p></div><% } %>
+  </section>
+  <section class="content-section" id="add-supervisor"><div class="section-heading"><div><p class="eyebrow">PEOPLE</p><h2>Supervisor accounts</h2></div><span class="section-note"><%= supervisors.length %> REGISTERED</span></div>
+    <div class="split-panel">
+      <div class="supervisor-list"><% if (supervisors.length) { supervisors.forEach(s => { %><div class="supervisor-line"><span class="person-mark"><%= s.supervisorFirstName.charAt(0) %><%= s.supervisorLastName.charAt(0) %></span><div><strong><%= s.supervisorFirstName %> <%= s.supervisorLastName %></strong><small><%= s.supervisorEmail %></small></div><span class="person-state"><%= s.projectCode ? 'Assigned' : 'Available' %></span></div><% }) } else { %><p class="muted">No supervisor accounts yet.</p><% } %></div>
+      <form class="compact-form" action="/program/supervisors" method="post">
+        <div class="form-heading"><span class="panel-kicker">NEW ACCOUNT</span><h3>Add a supervisor</h3><p>Create credentials for a project supervisor.</p></div>
+        <label class="field"><span>First name</span><input name="supervisorFirstName" required></label>
+        <label class="field"><span>Last name</span><input name="supervisorLastName" required></label>
+        <label class="field"><span>Email</span><input name="supervisorEmail" type="email" required></label>
+        <label class="field"><span>Phone number</span><input name="supervisorPhoneNumber" required></label>
+        <label class="field"><span>Temporary password</span><input name="password" type="password" minlength="8" required></label>
+        <button class="button button--wide" type="submit">Create supervisor account <span>→</span></button>
+      </form>
+    </div>
+  </section>
+</main>
+<%- include('../partials/footer') %>
