@@ -1,6 +1,6 @@
 # RP Musanze Final Year Project Portal
 
-A complete Node.js web application for the RP Musanze College Final Year Project (FYP) Portal practical work. It uses **Express**, **EJS**, **Sequelize**, and **MySQL2**, with a browser-based client and a separate versioned JSON API.
+A complete Node.js web application for the RP Musanze College Final Year Project (FYP) Portal. It uses **Express**, **EJS**, **Sequelize**, and **MySQL2**, with a browser-based client and a separate versioned JSON API.
 
 The interface uses a restrained palette built around `#875EFF`, white, and black. It avoids gradient-heavy dashboards, glass effects, chat-style AI UI patterns, and decorative clutter. The visual direction is editorial and academic: clear typography, simple lines, quiet violet accents, and readable project records.
 
@@ -229,7 +229,7 @@ fyp-portal/
 
 ## 8. Database design notes
 
-The practical-work brief lists `Student`, `Option`, `Department`, `Project`, and `Supervisor`. This implementation keeps those entities and their key information, with a few additions needed to deliver the described workflow:
+The fyp-portal brief lists `Student`, `Option`, `Department`, `Project`, and `Supervisor`. This implementation keeps those entities and their key information, with a few additions needed to deliver the described workflow:
 
 - `Student.passwordHash` supports registration and login.
 - `Student.optionCode` references `Option.optionCode`. This represents the student's selected study option directly. The brief places `StudentRegNumber` as a foreign key in `Option`; the implementation uses the normalized direction because one study option normally contains many students, rather than one option row belonging to one student.
@@ -247,11 +247,3 @@ The four study options inserted by the seeder are **example options**, not offic
 npm test
 npm run check
 ```
-
-## 10. Important notes before real deployment
-
-This is a complete practical-work implementation intended for local development and demonstration. Before public production deployment, add HTTPS, a strong production `SESSION_SECRET`, CSRF protection for form submissions, account password reset/change screens, a managed file store with malware scanning, database migrations/backups, and more granular program permissions. Uploaded project files are kept in the local `uploads/` directory and are not served as public static assets; downloads pass through project-access checks.
-
-## 11. Submission folder name
-
-The practical brief says to rename the Node.js project with your registration number. Rename the outer `fyp-portal` directory to your own registration number before submitting it, for example `23RP00001`. The internal package name can remain `rp-musanze-fyp-portal`.
